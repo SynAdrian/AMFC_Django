@@ -11,7 +11,6 @@ class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
         fields = [
-            "student_id",
             "first_name",
             "middle_name",
             "last_name",
@@ -24,14 +23,12 @@ class StudentForm(forms.ModelForm):
         ]
         labels = {
             **SHARED_LABELS,
-            "student_id": "Student ID",
             "gender": "Gender",
             "course": "Course",
             "year_level": "Year Level",
         }
         widgets = {
             **SHARED_WIDGETS,
-            "student_id": forms.TextInput(attrs={"placeholder": "STU-0001"}),
             "course": forms.TextInput(attrs={"placeholder": "e.g. BSIT"}),
             # Radio buttons suit the short Male / Female / Not Specified list.
             "gender": forms.RadioSelect(),

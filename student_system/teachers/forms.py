@@ -11,7 +11,6 @@ class TeacherForm(forms.ModelForm):
     class Meta:
         model = Teacher
         fields = [
-            "teacher_id",
             "first_name",
             "middle_name",
             "last_name",
@@ -23,13 +22,11 @@ class TeacherForm(forms.ModelForm):
         ]
         labels = {
             **SHARED_LABELS,
-            "teacher_id": "Teacher ID",
             "department": "Department",
             "specialization": "Specialization",
         }
         widgets = {
             **SHARED_WIDGETS,
-            "teacher_id": forms.TextInput(attrs={"placeholder": "TCH-0001"}),
             "department": forms.TextInput(
                 attrs={"placeholder": "e.g. Information Technology"}
             ),
