@@ -27,3 +27,15 @@ Environment variables already set in the process take precedence over values
 from `.env`. The SQLite database file is not used by this configuration.
 `migrate` creates the schema; it does not transfer existing SQLite or backup
 data.
+
+## Render static files
+
+Keep Render's Root Directory blank so it can access the repository-level
+`requirements.txt`. Set the Build Command to:
+
+```sh
+pip install -r requirements.txt && python student_system/manage.py collectstatic --noinput
+```
+
+WhiteNoise serves the collected CSS and other static assets when `DEBUG` is
+disabled.

@@ -3,3 +3,4 @@ django-crispy-forms==2.7
 crispy-bootstrap5==2026.9
 psycopg[binary]==3.3.9
 python-dotenv==1.1.1
+whitenoise==6.9.0
