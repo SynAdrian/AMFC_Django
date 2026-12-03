@@ -28,7 +28,7 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = 'django-insecure-qvi43^((4#x0ir26lwdb7g5i&wh$0(%#biu68s9ll_3r3ic#16'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in {'true', '1', 'yes'}
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -36,6 +36,12 @@ ALLOWED_HOSTS = [
         'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1'
     ).split(',')
     if host.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip().rstrip('/')
+    for origin in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
 ]
 
 
