@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}School Management{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'student_list' %}" aria-label="School Management home">
+            <span class="brand-mark">AM</span>
+            <span>
+                <strong>AMFC</strong>
+                <small>School Management</small>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="{% if request.resolver_match.url_name == 'student_list' or 'student_' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'student_list' %}">
+                <span class="nav-icon">S</span>
+                <span>Students</span>
+            </a>
+            <a class="{% if 'teacher_' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'teacher_list' %}">
+                <span class="nav-icon">T</span>
+                <span>Teachers</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System access</small>
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="mobile-brand">AMFC</div>
+            <div class="topbar-actions">
+                <span class="status-dot"></span>
+                <span>System operational</span>
+            </div>
+        </header>
+
+        <main class="page-content">
+            {% if messages %}
+                <div class="message-stack" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

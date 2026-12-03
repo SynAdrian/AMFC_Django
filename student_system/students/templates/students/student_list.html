@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Students | AMFC{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Students</h1>
+        <p>Manage student records and enrollment details.</p>
+    </div>
+    <div class="heading-actions">
+        <a class="button" href="{% url 'student_add' %}">+ Add Student</a>
+    </div>
+</div>
+
+<section class="card">
+    <form class="filters" method="get">
+        <input class="field-control" type="search" name="q" value="{{ query }}" placeholder="Search name, ID, or email">
+        <select class="field-control" name="course" aria-label="Filter by course">
+            <option value="">All courses</option>
+            {% for course in courses %}
+                <option value="{{ course }}" {% if course == selected_course %}selected{% endif %}>{{ course }}</option>
+            {% endfor %}
+        </select>
+        <select class="field-control" name="year_level" aria-label="Filter by year level">
+            <option value="">All year levels</option>
+            {% for value, label in year_levels %}
+                <option value="{{ value }}" {% if value|stringformat:"s" == selected_year_level %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button class="button" type="submit">Apply filters</button>
+    </form>
+
+    <div class="card-header">
+        <h2>Student directory</h2>
+        <span class="record-count">{{ page_obj.paginator.count }} record{% if page_obj.paginator.count != 1 %}s{% endif %}</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Email</th>
+                    <th style="text-align:right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td class="id-cell">{{ student.student_id }}</td>
+                        <td>
+                            <div class="person-cell">
+                                <span class="person-avatar">{{ student.first_name|first }}{{ student.last_name|first }}</span>
+                                <span class="person-name">{{ student }}</span>
+                            </div>
+                        </td>
+                        <td>{{ student.course }}</td>
+                        <td>{{ student.get_year_level_display }}</td>
+                        <td class="muted">{{ student.email }}</td>
+                        <td>
+                            <div class="actions">
+                                <a class="button button-secondary button-small" href="{% url 'student_edit' student.pk %}">Edit</a>
+                                <a class="button button-danger button-small" href="{% url 'student_confirm_delete' student.pk %}">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td class="empty" colspan="6">No student records match your filters.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+            <span class="pagination-status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            <div class="pagination-links">
+                {% if page_obj.has_previous %}
+                    <a class="button button-secondary button-small" href="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+                {% if page_obj.has_next %}
+                    <a class="button button-small" href="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}">Next</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

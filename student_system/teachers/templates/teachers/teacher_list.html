@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Teachers | AMFC{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Teachers</h1>
+        <p>Manage faculty records and academic assignments.</p>
+    </div>
+    <div class="heading-actions">
+        <a class="button" href="{% url 'teacher_add' %}">+ Add Teacher</a>
+    </div>
+</div>
+
+<section class="card">
+    <form class="filters" method="get" style="grid-template-columns:minmax(220px,1fr) 220px auto">
+        <input class="field-control" type="search" name="q" value="{{ query }}" placeholder="Search name, ID, or email">
+        <select class="field-control" name="department" aria-label="Filter by department">
+            <option value="">All departments</option>
+            {% for department in departments %}
+                <option value="{{ department }}" {% if department == selected_department %}selected{% endif %}>{{ department }}</option>
+            {% endfor %}
+        </select>
+        <button class="button" type="submit">Apply filters</button>
+    </form>
+
+    <div class="card-header">
+        <h2>Faculty directory</h2>
+        <span class="record-count">{{ page_obj.paginator.count }} record{% if page_obj.paginator.count != 1 %}s{% endif %}</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher ID</th>
+                    <th>Teacher</th>
+                    <th>Department</th>
+                    <th>Specialization</th>
+                    <th>Email</th>
+                    <th style="text-align:right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in page_obj %}
+                    <tr>
+                        <td class="id-cell">{{ teacher.teacher_id }}</td>
+                        <td>
+                            <div class="person-cell">
+                                <span class="person-avatar">{{ teacher.first_name|first }}{{ teacher.last_name|first }}</span>
+                                <span class="person-name">{{ teacher }}</span>
+                            </div>
+                        </td>
+                        <td>{{ teacher.department }}</td>
+                        <td>{{ teacher.specialization }}</td>
+                        <td class="muted">{{ teacher.email }}</td>
+                        <td>
+                            <div class="actions">
+                                <a class="button button-secondary button-small" href="{% url 'teacher_edit' teacher.pk %}">Edit</a>
+                                <a class="button button-danger button-small" href="{% url 'teacher_confirm_delete' teacher.pk %}">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty" colspan="6">No teacher records match your filters.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+            <span class="pagination-status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            <div class="pagination-links">
+                {% if page_obj.has_previous %}
+                    <a class="button button-secondary button-small" href="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+                {% if page_obj.has_next %}
+                    <a class="button button-small" href="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}">Next</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
