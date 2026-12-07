@@ -62,6 +62,14 @@ def student_list(request):
     return render(request, "students/student_list.html", context)
 
 
+def student_detail(request, pk):
+    """Display all information for one student."""
+    student = get_object_or_404(Student, pk=pk)
+    return render(
+        request, "students/student_detail.html", {"student": student}
+    )
+
+
 def student_add(request):
     """Display and process the 'add student' form."""
     if request.method == "POST":

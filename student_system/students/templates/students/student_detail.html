@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ student }} | AMFC{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Student Details</h1>
+        <p>View the complete record for {{ student }}.</p>
+    </div>
+    <div class="heading-actions">
+        <a class="button button-secondary" href="{% url 'student_list' %}">Back</a>
+        <a class="button" href="{% url 'student_edit' student.pk %}">Edit Student</a>
+    </div>
+</div>
+
+<section class="card detail-card">
+    <div class="detail-profile">
+        <span class="detail-avatar">{{ student.first_name|first }}{{ student.last_name|first }}</span>
+        <div>
+            <h2>{{ student }}</h2>
+            <p>{{ student.student_id }}</p>
+        </div>
+    </div>
+
+    <dl class="detail-grid">
+        <div>
+            <dt>First Name</dt>
+            <dd>{{ student.first_name }}</dd>
+        </div>
+        <div>
+            <dt>Middle Name</dt>
+            <dd>{{ student.middle_name|default:"-" }}</dd>
+        </div>
+        <div>
+            <dt>Last Name</dt>
+            <dd>{{ student.last_name }}</dd>
+        </div>
+        <div>
+            <dt>Gender</dt>
+            <dd>{{ student.get_gender_display }}</dd>
+        </div>
+        <div>
+            <dt>Email Address</dt>
+            <dd>{{ student.email }}</dd>
+        </div>
+        <div>
+            <dt>Contact Number</dt>
+            <dd>{{ student.contact_number }}</dd>
+        </div>
+        <div>
+            <dt>Course</dt>
+            <dd>{{ student.course }}</dd>
+        </div>
+        <div>
+            <dt>Year Level</dt>
+            <dd>{{ student.get_year_level_display }}</dd>
+        </div>
+        <div class="detail-full">
+            <dt>Address</dt>
+            <dd>{{ student.address }}</dd>
+        </div>
+        <div class="detail-full">
+            <dt>Date Created</dt>
+            <dd>{{ student.date_created|date:"F j, Y g:i A" }}</dd>
+        </div>
+    </dl>
+
+    <div class="detail-actions">
+        <a class="button button-danger" href="{% url 'student_confirm_delete' student.pk %}">Delete Student</a>
+    </div>
+</section>
+{% endblock %}

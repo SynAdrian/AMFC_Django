@@ -61,6 +61,7 @@
                         <td class="muted">{{ student.email }}</td>
                         <td>
                             <div class="actions">
+                                <a class="button button-secondary button-small" href="{% url 'student_detail' student.pk %}">View</a>
                                 <a class="button button-secondary button-small" href="{% url 'student_edit' student.pk %}">Edit</a>
                                 <a class="button button-danger button-small" href="{% url 'student_confirm_delete' student.pk %}">Delete</a>
                             </div>

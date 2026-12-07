@@ -4,6 +4,7 @@ from .views import (
     teacher_add,
     teacher_confirm_delete,
     teacher_delete,
+    teacher_detail,
     teacher_edit,
     teacher_list,
 )
@@ -13,6 +14,7 @@ from .views import (
 urlpatterns = [
     path("", teacher_list, name="teacher_list"),
     path("add/", teacher_add, name="teacher_add"),
+    path("<int:pk>/", teacher_detail, name="teacher_detail"),
     path("<int:pk>/edit/", teacher_edit, name="teacher_edit"),
     path(
         "<int:pk>/delete/",

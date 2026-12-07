@@ -55,6 +55,14 @@ def teacher_list(request):
     return render(request, "teachers/teacher_list.html", context)
 
 
+def teacher_detail(request, pk):
+    """Display all information for one teacher."""
+    teacher = get_object_or_404(Teacher, pk=pk)
+    return render(
+        request, "teachers/teacher_detail.html", {"teacher": teacher}
+    )
+
+
 def teacher_add(request):
     """Display and process the 'add teacher' form."""
     if request.method == "POST":

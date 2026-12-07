@@ -284,6 +284,49 @@ tbody tr:last-child td { border-bottom: 0; }
 .confirm-body strong { color: var(--text); }
 .confirm-body .actions { justify-content: center; margin-top: 22px; }
 
+.detail-card { max-width: 820px; margin: 0 auto; }
+.detail-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+}
+.detail-avatar {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #40569a;
+    font-size: 16px;
+    font-weight: 800;
+}
+.detail-profile h2 { margin: 0 0 4px; font-size: 20px; }
+.detail-profile p { margin: 0; color: var(--muted); font-weight: 700; }
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+}
+.detail-grid > div {
+    min-width: 0;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+.detail-grid > div:nth-child(odd) { border-right: 1px solid var(--border); }
+.detail-grid .detail-full { grid-column: 1 / -1; border-right: 0; }
+.detail-grid dt { margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.detail-grid dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 18px 24px;
+}
+
 .message-stack { display: grid; gap: 8px; margin-bottom: 18px; }
 .alert { padding: 12px 14px; border: 1px solid #badcc7; border-radius: 8px; background: #edf8f1; color: var(--success); }
 .alert-error { border-color: #f1bdc3; background: #fff3f4; color: var(--danger); }
@@ -317,4 +360,14 @@ tbody tr:last-child td { border-bottom: 0; }
     .form-grid p.full-width { grid-column: auto; }
     .form-card form { padding: 18px; }
     .pagination { align-items: flex-start; gap: 10px; }
+    .detail-profile { padding: 18px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-grid > div,
+    .detail-grid > div:nth-child(odd),
+    .detail-grid .detail-full {
+        grid-column: 1;
+        border-right: 0;
+        padding: 16px 18px;
+    }
+    .detail-actions { padding: 16px 18px; }
 }

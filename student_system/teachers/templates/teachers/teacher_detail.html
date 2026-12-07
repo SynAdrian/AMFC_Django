@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ teacher }} | AMFC{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Teacher Details</h1>
+        <p>View the complete record for {{ teacher }}.</p>
+    </div>
+    <div class="heading-actions">
+        <a class="button button-secondary" href="{% url 'teacher_list' %}">Back</a>
+        <a class="button" href="{% url 'teacher_edit' teacher.pk %}">Edit Teacher</a>
+    </div>
+</div>
+
+<section class="card detail-card">
+    <div class="detail-profile">
+        <span class="detail-avatar">{{ teacher.first_name|first }}{{ teacher.last_name|first }}</span>
+        <div>
+            <h2>{{ teacher }}</h2>
+            <p>{{ teacher.teacher_id }}</p>
+        </div>
+    </div>
+
+    <dl class="detail-grid">
+        <div>
+            <dt>First Name</dt>
+            <dd>{{ teacher.first_name }}</dd>
+        </div>
+        <div>
+            <dt>Middle Name</dt>
+            <dd>{{ teacher.middle_name|default:"-" }}</dd>
+        </div>
+        <div>
+            <dt>Last Name</dt>
+            <dd>{{ teacher.last_name }}</dd>
+        </div>
+        <div>
+            <dt>Email Address</dt>
+            <dd>{{ teacher.email }}</dd>
+        </div>
+        <div>
+            <dt>Contact Number</dt>
+            <dd>{{ teacher.contact_number }}</dd>
+        </div>
+        <div>
+            <dt>Department</dt>
+            <dd>{{ teacher.department }}</dd>
+        </div>
+        <div>
+            <dt>Specialization</dt>
+            <dd>{{ teacher.specialization }}</dd>
+        </div>
+        <div class="detail-full">
+            <dt>Address</dt>
+            <dd>{{ teacher.address }}</dd>
+        </div>
+        <div class="detail-full">
+            <dt>Date Created</dt>
+            <dd>{{ teacher.date_created|date:"F j, Y g:i A" }}</dd>
+        </div>
+    </dl>
+
+    <div class="detail-actions">
+        <a class="button button-danger" href="{% url 'teacher_confirm_delete' teacher.pk %}">Delete Teacher</a>
+    </div>
+</section>
+{% endblock %}
